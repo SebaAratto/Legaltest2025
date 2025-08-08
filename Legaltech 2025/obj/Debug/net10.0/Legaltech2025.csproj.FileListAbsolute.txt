@@ -1,0 +1,5 @@
+C:\Users\aratt\OneDrive\Documentos\Legaltech 2025\obj\Debug\net10.0\Legaltech2025.csproj.AssemblyReference.cache
+C:\Users\aratt\OneDrive\Documentos\Legaltech 2025\obj\Debug\net10.0\Legaltech2025.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\aratt\OneDrive\Documentos\Legaltech 2025\obj\Debug\net10.0\Legaltech2025.AssemblyInfoInputs.cache
+C:\Users\aratt\OneDrive\Documentos\Legaltech 2025\obj\Debug\net10.0\Legaltech2025.AssemblyInfo.cs
+C:\Users\aratt\OneDrive\Documentos\Legaltech 2025\obj\Debug\net10.0\Legaltech2025.csproj.CoreCompileInputs.cache

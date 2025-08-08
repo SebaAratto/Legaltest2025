@@ -1,0 +1,79 @@
+<Application x:Class="Legaltech2025.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="src/Views/MainWindow.xaml">
+    <Application.Resources>
+        <!-- Paleta de colores principal -->
+        <Color x:Key="AzulFondo">#1A237E</Color>
+        <Color x:Key="AzulClaro">#3949AB</Color>
+        <Color x:Key="AzulDegradado">#283593</Color>
+        <Color x:Key="Blanco">#FFFFFF</Color>
+        <Color x:Key="GrisClaro">#F4F6FB</Color>
+        <Color x:Key="BordeBlanco">#FFFFFFFF</Color>
+        <Color x:Key="Sombra">#22000000</Color>
+
+        <!-- Tipografía global Palatino -->
+        <Style TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Palatino Linotype"/>
+            <Setter Property="Foreground" Value="{StaticResource Blanco}"/>
+        </Style>
+
+        <!-- Botón high-end -->
+        <Style TargetType="Button">
+            <Setter Property="FontFamily" Value="Palatino Linotype"/>
+            <Setter Property="Background" Value="{StaticResource AzulClaro}"/>
+            <Setter Property="Foreground" Value="{StaticResource Blanco}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BordeBlanco}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Margin" Value="10,10,10,0"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#22000000" BlurRadius="8" ShadowDepth="2"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#536DFE"/>
+                    <Setter Property="Effect">
+                        <Setter.Value>
+                            <DropShadowEffect Color="#44000000" BlurRadius="16" ShadowDepth="4"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Card/Panel blanco con sombra -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource Blanco}"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AzulClaro}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Margin" Value="0,10,0,10"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#22000000" BlurRadius="12" ShadowDepth="3"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Separador blanco translúcido -->
+        <Style TargetType="Separator">
+            <Setter Property="Background" Value="#66FFFFFF"/>
+            <Setter Property="Height" Value="1"/>
+        </Style>
+    </Application.Resources>
+</Application>
