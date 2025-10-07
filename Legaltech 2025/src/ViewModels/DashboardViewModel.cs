@@ -1,24 +1,22 @@
-using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using Legaltech2025.Models;
 
 namespace Legaltech2025.ViewModels
 {
     /// <summary>
-    /// ViewModel para el panel de control con indicadores clave.
+    /// ViewModel for the main dashboard, showing active cases and notifications.
     /// </summary>
-    public class DashboardViewModel
+    public class DashboardViewModel : BaseViewModel
     {
-        public int CausasActivas { get; set; }
-        public int CausasProximasPlazo { get; set; }
-        public int CausasCerradas { get; set; }
+        public ObservableCollection<Causa> Causas { get; }
+        public ObservableCollection<string> Notificaciones { get; }
 
-        public DashboardViewModel(IEnumerable<Causa> causas)
+        public DashboardViewModel(IEnumerable<Cliente> clientes, ObservableCollection<string> notificaciones)
         {
-            CausasActivas = causas.Count(c => c.Estado == "Activa");
-            CausasProximasPlazo = causas.Count(c => c.FechaProximoPlazo.HasValue && (c.FechaProximoPlazo.Value - DateTime.Now).TotalDays < 3);
-            CausasCerradas = causas.Count(c => c.Estado == "Cerrada");
+            Causas = new ObservableCollection<Causa>(clientes.SelectMany(c => c.Causas));
+            Notificaciones = notificaciones;
         }
     }
 }

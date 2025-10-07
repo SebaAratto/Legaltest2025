@@ -10,5 +10,6 @@ namespace Legaltech2025.Models
         public string Tipo { get; set; }
         public DateTime FechaCreacion { get; set; }
         public string RutaArchivo { get; set; }
+        public int CausaId { get; set; }
     }
 }
