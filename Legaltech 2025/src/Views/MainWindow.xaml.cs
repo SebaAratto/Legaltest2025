@@ -8,14 +8,10 @@ namespace Legaltech2025.Views
     /// </summary>
     public partial class MainWindow : Window
     {
-        private MainViewModel _viewModel;
         public MainWindow()
         {
             InitializeComponent();
-            _viewModel = new MainViewModel();
-            DataContext = _viewModel;
-            CausasListView.ItemsSource = _viewModel.Causas;
-            NotificacionesListBox.ItemsSource = _viewModel.Notificaciones;
+            DataContext = new MainViewModel();
         }
     }
 }

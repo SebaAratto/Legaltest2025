@@ -4,9 +4,24 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Legaltech2025.Views"
+        xmlns:viewModels="clr-namespace:Legaltech2025.ViewModels"
         mc:Ignorable="d"
         Title="Legaltech 2025" Height="600" Width="1000"
         FontFamily="Palatino Linotype">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type viewModels:DashboardViewModel}">
+            <local:DashboardView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModels:DeadlineViewModel}">
+            <local:DeadlineView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModels:DocumentoViewModel}">
+            <local:DocumentoView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModels:ClientViewModel}">
+            <local:ClientView/>
+        </DataTemplate>
+    </Window.Resources>
     <Grid>
         <Grid.Background>
             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
@@ -18,36 +33,21 @@
             <ColumnDefinition Width="220"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <!-- Panel lateral high-end -->
+
         <Border Grid.Column="0" Background="{DynamicResource AzulFondo}" CornerRadius="0,24,24,0" Effect="{DynamicResource {x:Static SystemParameters.DropShadowKey}}">
             <StackPanel VerticalAlignment="Stretch">
                 <TextBlock Text="Legaltech 2025" Foreground="White" FontSize="26" FontWeight="Bold" Margin="20,30,0,30"/>
-                <Button Content="Causas" Height="44"/>
-                <Button Content="Documentos" Height="44"/>
-                <Button Content="Panel" Height="44"/>
+                <Button Content="Dashboard" Command="{Binding NavigateToDashboardCommand}" Height="44"/>
+                <Button Content="Clientes" Command="{Binding NavigateToClientsCommand}" Height="44"/>
+                <Button Content="Documentos" Command="{Binding NavigateToDocumentsCommand}" Height="44"/>
+                <Button Content="Plazos" Command="{Binding NavigateToDeadlinesCommand}" Height="44"/>
             </StackPanel>
         </Border>
-        <!-- Contenido principal sobre tarjeta blanca -->
-        <StackPanel Grid.Column="1" Margin="40,30,40,30">
-            <Border Style="{StaticResource CardStyle}">
-                <StackPanel Margin="20">
-                    <TextBlock Text="Causas activas" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AzulFondo}" Margin="0,0,0,16"/>
-                    <ListView Name="CausasListView" Height="180" Background="{DynamicResource GrisClaro}" BorderThickness="0" Margin="0,0,0,10">
-                        <ListView.View>
-                            <GridView>
-                                <GridViewColumn Header="N°" DisplayMemberBinding="{Binding Numero}" Width="100"/>
-                                <GridViewColumn Header="Carátula" DisplayMemberBinding="{Binding Caratula}" Width="200"/>
-                                <GridViewColumn Header="Estado" DisplayMemberBinding="{Binding Estado}" Width="120"/>
-                                <GridViewColumn Header="Próx. Plazo" DisplayMemberBinding="{Binding FechaProximoPlazo}" Width="120"/>
-                                <GridViewColumn Header="Etapa" DisplayMemberBinding="{Binding EtapaProcesal}" Width="120"/>
-                            </GridView>
-                        </ListView.View>
-                    </ListView>
-                    <Separator Margin="0,10,0,10"/>
-                    <TextBlock Text="Notificaciones" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource AzulFondo}" Margin="0,0,0,8"/>
-                    <ListBox Name="NotificacionesListBox" Height="80" Background="{DynamicResource GrisClaro}" BorderThickness="0"/>
-                </StackPanel>
+
+        <Grid Grid.Column="1" Margin="20">
+            <Border Background="White" CornerRadius="10">
+                <ContentControl Content="{Binding CurrentViewModel}" Margin="20"/>
             </Border>
-        </StackPanel>
+        </Grid>
     </Grid>
 </Window>

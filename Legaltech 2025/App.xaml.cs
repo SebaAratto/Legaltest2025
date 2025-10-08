@@ -1,4 +1,5 @@
 using System.Windows;
+using Legaltech2025.Services;
 
 namespace Legaltech2025
 {
@@ -7,5 +8,10 @@ namespace Legaltech2025
     /// </summary>
     public partial class App : Application
     {
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
+            DatabaseService.InitializeDatabase();
+        }
     }
 }

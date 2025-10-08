@@ -12,6 +12,8 @@ namespace Legaltech2025.Models
         public DateTime FechaIngreso { get; set; }
         public DateTime? FechaProximoPlazo { get; set; }
         public string EtapaProcesal { get; set; }
-        public List<Documento> Documentos { get; set; }
+        public List<Documento> Documentos { get; set; } = new List<Documento>();
+        public int ClienteId { get; set; }
+        public Cliente Cliente { get; set; }
     }
 }
